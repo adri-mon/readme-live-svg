@@ -1,0 +1,27 @@
+name: "README Live SVG"
+description: "Generates a dark-mode live stats SVG card for your GitHub README."
+inputs:
+  output-path:
+    description: "Where to save the generated SVG"
+    required: false
+    default: "assets/overview.svg"
+  token:
+    description: "GitHub token"
+    required: false
+    default: ${{ github.token }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Generate SVG
+      shell: bash
+      env:
+        GITHUB_REPOSITORY: ${{ github.repository }}
+        GITHUB_TOKEN: ${{ inputs.token }}
+        SVG_OUTPUT: ${{ inputs.output-path }}
+      run: python "${{ github.action_path }}/scripts/generate_svg.py"
