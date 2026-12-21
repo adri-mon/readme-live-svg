@@ -1,5 +1,3 @@
-# readme-live-svg
-![Live Repository Card](./assets/overview.svg)
 # README Live SVG
 
 Auto-generated dark-mode stats card for your GitHub repository README—powered by GitHub Actions with zero external servers.
